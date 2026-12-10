@@ -1,0 +1,24 @@
+EDITMODE
+------------------------
+- Movimiento jugador (izquierda, derecha, salto)
+- Vida (limite de vida maximo, recuperar corazon, morir, pierde vida, perder todas las vidas)
+- Enemigo (enemigo muere, daño enemigo 01 quita 1, daño enemigo 02 quita 2)
+- Moneda (recoger, contador suma y suma correctamente, reinicio de monedas)
+- Comprobar direccion sprites enemigo y jugador
+
+
+PLAYMODE
+--------------------------
+- Movimiento (izquierda, derecha, salto)
+- Checkpoint (si muere, vuelve al inicio)
+- Vida (recuperar corazon, perder corazon por pincho y por enemigo, morir, pierde vida, perder todas las vidas, no recibe daño cuando justo ha sido golpeado)
+- Caer (si cae el jugador muere)
+- Nivel (completar nivel, se desbloquea el siguiente nivel)
+- Enemigo (hacer daño cuando salta encima)
+- Camara (la camara sigue al pj)
+- Moneda (recoger, contador suma y suma correctamente, reinicio de monedas)
+
+
+INTEGRACION
+----------------------------
+(test imlementados en la propia escena nivel 1 o final, comprobando ESA MISMA escena)
