@@ -6,32 +6,33 @@ using UnityEngine.TestTools;
 public class EnemyTests
 {
     [Test]
-    public void Enemy01_DañoEsUno()
+    public void Slime_DañoEsUno()
     {
-        GameObject enemyObject = new GameObject("Enemy01");
+        // Arrange
+        GameObject prefab = Resources.Load<GameObject>("Prefabs/Slime");
 
-        Enemy enemy = enemyObject.AddComponent<Enemy>();
+        Enemy enemigo = prefab.GetComponent<Enemy>();
 
-        enemy.damage = 1;
+        // Act
 
-        Assert.AreEqual(1, enemy.damage);
-
-        Object.DestroyImmediate(enemyObject);
+        //Assert
+        Assert.IsNotNull(enemigo);
+        Assert.AreEqual(1, enemigo.damage);
     }
 
     [Test]
-    public void Enemy02_DamageIsTwo()
+    public void BigSlime_DañoEsDos()
     {
-        GameObject enemyObject = new GameObject("Enemy02");
+        // Arrange
+        GameObject prefab = Resources.Load<GameObject>("Prefabs/BigSlime");
 
-        Enemy enemy = enemyObject.AddComponent<Enemy>();
+        Enemy enemigo = prefab.GetComponent<Enemy>();
 
-        enemy.damage = 2;
+        // Act
 
-        Assert.AreEqual(2, enemy.damage);
-
-        Object.DestroyImmediate(enemyObject);
+        // Assert
+        Assert.IsNotNull(enemigo);
+        Assert.AreEqual(2, enemigo.damage);
     }
-
 }
 

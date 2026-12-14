@@ -48,7 +48,7 @@ public class Health : MonoBehaviour
         invulnerableUntil = Time.time + invulnerabilityTime;
         Damaged?.Invoke(amount);
 
-        if (currentHealth == 0)
+        if (currentHealth <= 0) // Antes estaba "== 0"
         {
             Die();
         }
