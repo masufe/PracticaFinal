@@ -60,7 +60,15 @@ public class GameManager : MonoBehaviour
 
     public static void AddCoins(int amount)
     {
-        Coins += amount;
+        if (amount > 0)
+        {
+            Coins += amount;
+        }
+    }
+
+    public static void ResetCoins() // Reseteo de monedas
+    {
+        Coins = 0;
     }
 
     private void OnPlayerDied()
@@ -117,6 +125,8 @@ public class GameManager : MonoBehaviour
     public void RestartGame()
     {
         Lives = StartingLives;
+        ResetCoins(); // Reseteo de monedas cuando el jugador pierde
+
         SceneManager.LoadScene(firstLevel);
     }
 
