@@ -99,14 +99,15 @@ public class PlayerController : MonoBehaviour
     {
         rb.linearVelocity = new Vector2(horizontal * speed + platformSpeed, rb.linearVelocity.y);
 
-        if (horizontal > 0f)
+        /*if (horizontal > 0f)
         {
             spriteRenderer.flipX = false;
         }
         else if (horizontal < 0f)
         {
             spriteRenderer.flipX = true;
-        }
+        }*/
+        SetFacing(horizontal);
         PlayerJump();
 
     }
@@ -114,8 +115,20 @@ public class PlayerController : MonoBehaviour
     {
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            //rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            TryJump();
         }
+    }
+
+    public bool TryJump()
+    {
+        if(!isGrounded)
+        {
+            return false;
+        }
+
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        return true;
     }
 
     // Mira si hay suelo justo debajo de los pies
@@ -192,5 +205,12 @@ public class PlayerController : MonoBehaviour
         {
             health.ResetHealth();
         }
+    }
+    public void SetFacing(float horizontal)
+    {
+        if (horizontal > 0)
+            spriteRenderer.flipX = false;
+        else if (horizontal < 0)
+            spriteRenderer.flipX = true;
     }
 }
