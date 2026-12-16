@@ -12,32 +12,34 @@ public class MovimientoPlayTest
     [SetUp]
     public void SetUp()
     {
-        // Creamos un suelo para que no caiga por gravedad
+        Time.timeScale = 1f;
+
+        // Creamos el suelo en Y = 49 (lejos del mapa de Level1 si quedó abierto)
         groundObj = new GameObject("Ground");
-        groundObj.transform.position = new Vector3(0f, -1f, 0f);
+        groundObj.transform.position = new Vector3(0f, 49f, 0f);
         BoxCollider2D col = groundObj.AddComponent<BoxCollider2D>();
         col.size = new Vector2(20f, 1f);
 
-        // Instanciamos el jugador
+        // Instanciamos el jugador encima en Y = 50
         GameObject prefab = Resources.Load<GameObject>("Prefabs/Player");
-        playerObj = Object.Instantiate(prefab, Vector3.zero, Quaternion.identity);
+        playerObj = Object.Instantiate(prefab, new Vector3(0f, 50f, 0f), Quaternion.identity);
         player = playerObj.GetComponent<PlayerController>();
         player.groundLayer = LayerMask.GetMask("Default");
 
-        // Desactivamos Update() para que no lea el teclado vacío y pise la velocidad del test
         player.enabled = false;
     }
 
     [TearDown]
     public void TearDown()
     {
-        Object.DestroyImmediate(playerObj);
-        Object.DestroyImmediate(groundObj);
+        if (playerObj != null) Object.DestroyImmediate(playerObj);
+        if (groundObj != null) Object.DestroyImmediate(groundObj);
     }
 
     [UnityTest]
     public IEnumerator Player_MoverDerecha_AumentaPosicionX()
     {
+        yield return null;
         float posInicialX = playerObj.transform.position.x;
 
         // Movemos a la derecha durante 10 pasos de física
@@ -53,6 +55,7 @@ public class MovimientoPlayTest
     [UnityTest]
     public IEnumerator Player_MoverIzquierda_DisminuyePosicionX()
     {
+        yield return null;
         float posInicialX = playerObj.transform.position.x;
 
         for (int i = 0; i < 10; i++)

@@ -1,6 +1,7 @@
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 public class VidaPlayTest
@@ -8,14 +9,27 @@ public class VidaPlayTest
     private GameObject playerObj;
     private GameObject groundObj;
     private GameObject gmObj;
-    private GameObject extraObj; // Para guardar el corazón, pincho o enemigo de cada test y borrarlo al final
+    private GameObject extraObj;
     private PlayerController player;
     private Health health;
     private GameManager gameManager;
+    private static int numeroEscena = 1;
 
     [SetUp]
     public void SetUp()
     {
+        Time.timeScale = 1f;
+
+        Scene escenaLimpia = SceneManager.CreateScene("TestVida_" + numeroEscena);
+        numeroEscena++;
+        SceneManager.SetActiveScene(escenaLimpia);
+
+        GameManager viejoGm = Object.FindFirstObjectByType<GameManager>();
+        if (viejoGm != null) Object.DestroyImmediate(viejoGm.gameObject);
+
+        PlayerController viejoPlayer = Object.FindFirstObjectByType<PlayerController>();
+        if (viejoPlayer != null) Object.DestroyImmediate(viejoPlayer.gameObject);
+
         GameManager.Lives = GameManager.StartingLives;
         GameManager.Coins = 0;
 
@@ -47,7 +61,7 @@ public class VidaPlayTest
     public IEnumerator Corazon_AlTocarlo_RecuperaVida()
     {
         yield return null;
-        health.TakeDamage(1); // Bajamos de 3 a 2
+        health.TakeDamage(1);
 
         GameObject heartPrefab = Resources.Load<GameObject>("Prefabs/Heart");
         extraObj = Object.Instantiate(heartPrefab, playerObj.transform.position, Quaternion.identity);
@@ -65,7 +79,6 @@ public class VidaPlayTest
         GameObject spikesPrefab = Resources.Load<GameObject>("Prefabs/Spikes");
         extraObj = Object.Instantiate(spikesPrefab, playerObj.transform.position, Quaternion.identity);
 
-        // Esperamos varios pasos de física porque Spikes usa OnTriggerStay2D
         yield return new WaitForFixedUpdate();
         yield return new WaitForFixedUpdate();
         yield return new WaitForFixedUpdate();
@@ -137,9 +150,9 @@ public class VidaPlayTest
     {
         yield return null;
 
-        health.TakeDamage(1); // Baja a 2 y activa 1s de invulnerabilidad
+        health.TakeDamage(1);
         yield return new WaitForFixedUpdate();
-        health.TakeDamage(1); // Intenta golpear otra vez al instante
+        health.TakeDamage(1);
 
         Assert.AreEqual(2, health.CurrentHealth);
     }
