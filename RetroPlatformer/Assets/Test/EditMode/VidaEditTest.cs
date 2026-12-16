@@ -9,12 +9,12 @@ public class VidaEditTest
     [SetUp]
     public void SetUp()
     {
-        // Reiniciamos las vidas globales antes de cada prueba
+        // Reiniciamos las vidas globales antes de cada prueba dejandolas en 3 que es lo que viene por defecto en el player controller
         GameManager.Lives = GameManager.StartingLives;
 
         playerObject = new GameObject("Player");
         health = playerObject.AddComponent<Health>();
-        health.ResetHealth(); // Empieza con 3 corazones
+        health.ResetHealth(); // Los 3 corazones
     }
 
     [TearDown]

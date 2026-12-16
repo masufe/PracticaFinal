@@ -15,7 +15,7 @@ public class MovimientoTest
         player = playerObject.GetComponent<PlayerController>();
         rb = playerObject.GetComponent<Rigidbody2D>();
 
-        player.Awake(); // Inicializa rb y spriteRenderer en Edit Mode
+        player.Awake(); // He cambiado a public el awake de player controller para poder llamarlo desde aquí y quedarme con las propiedades y lo llamo en el setup para solucionar el problema de que los valores diesen null
 
         player.speed = 5f;
         player.jumpForce = 14f;
