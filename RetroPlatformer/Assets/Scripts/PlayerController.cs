@@ -41,7 +41,7 @@ public class PlayerController : MonoBehaviour
     public bool IsFrozen => isFrozen;
     public Vector3 SpawnPosition { get; private set; }
 
-    void Awake()
+    public void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         bodyCollider = GetComponent<BoxCollider2D>();

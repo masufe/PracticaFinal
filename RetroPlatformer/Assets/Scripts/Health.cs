@@ -61,7 +61,7 @@ public class Health : MonoBehaviour
             return;
         }
 
-        currentHealth += amount;
+        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
         Healed?.Invoke();
     }
 

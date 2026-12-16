@@ -1,5 +1,6 @@
 ﻿<Solution>
   <Project Path="Jueguito.csproj" />
   <Project Path="EditMode.csproj" />
+  <Project Path="PlayMode.csproj" />
   <Project Path="RetroPlatformer.ProjectSetup.csproj" />
 </Solution>
