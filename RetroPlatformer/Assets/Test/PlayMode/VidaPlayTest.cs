@@ -16,17 +16,27 @@ public class VidaPlayTest
     [SetUp]
     public void SetUp()
     {
-        // Reiniciamos vidas a 3 y monedas a 0 como en el player controller base
+        // Volvemos a poner la velocidad normal del juego por si un test anterior (como la victoria en Level2) lo pausó
+        Time.timeScale = 1f;
+
+        // Si quedó algún GameManager o Player de Level1/Level2, los borramos para que no interfieran
+        GameManager viejoGm = Object.FindFirstObjectByType<GameManager>();
+        if (viejoGm != null) Object.DestroyImmediate(viejoGm.gameObject);
+
+        PlayerController viejoPlayer = Object.FindFirstObjectByType<PlayerController>();
+        if (viejoPlayer != null) Object.DestroyImmediate(viejoPlayer.gameObject);
+
+        // Reiniciamos vidas a 3 y monedas a 0
         GameManager.Lives = GameManager.StartingLives;
         GameManager.Coins = 0;
 
-        // Creamos el suelo en 49 al igual que en los test de movimiento y le ponemos un collider
+        // Creamos el suelo en 49
         groundObj = new GameObject("Ground");
         groundObj.transform.position = new Vector3(0f, 49f, 0f);
         BoxCollider2D col = groundObj.AddComponent<BoxCollider2D>();
         col.size = new Vector2(30f, 1f);
 
-        // Creamos al jugador encima del suelo en 50 (como en el del movimiento)
+        // Creamos al jugador encima del suelo en 50
         GameObject playerPrefab = Resources.Load<GameObject>("Prefabs/Player");
         playerObj = Object.Instantiate(playerPrefab, new Vector3(0f, 50f, 0f), Quaternion.identity);
         player = playerObj.GetComponent<PlayerController>();

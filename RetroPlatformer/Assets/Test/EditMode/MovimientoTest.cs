@@ -10,12 +10,13 @@ public class MovimientoTest
     [SetUp]
     public void SetUp()
     {
+        // Arrange: cargamos el prefab del jugador y llamamos a Awake para que coja sus componentes
         GameObject prefab = Resources.Load<GameObject>("Prefabs/Player");
         playerObject = Object.Instantiate(prefab);
         player = playerObject.GetComponent<PlayerController>();
         rb = playerObject.GetComponent<Rigidbody2D>();
 
-        player.Awake(); // He cambiado a public el awake de player controller para poder llamarlo desde aquí y quedarme con las propiedades y lo llamo en el setup para solucionar el problema de que los valores diesen null
+        player.Awake();
 
         player.speed = 5f;
         player.jumpForce = 14f;
@@ -52,7 +53,7 @@ public class MovimientoTest
     [Test]
     public void PlayerJump_SinPulsarTecla_NoSalta()
     {
-        // Act: llamamos a saltar sin haber pulsado botón ni tocar suelo
+        // Act: llamamos a saltar sin pulsar botón ni tocar suelo
         player.PlayerJump();
 
         // Assert: la velocidad vertical sigue en 0

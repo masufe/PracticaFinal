@@ -9,12 +9,12 @@ public class VidaEditTest
     [SetUp]
     public void SetUp()
     {
-        // Reiniciamos las vidas globales antes de cada prueba dejandolas en 3 que es lo que viene por defecto en el player controller
+        // Arrange: reiniciamos vidas a 3 y creamos un jugador con sus 3 corazones
         GameManager.Lives = GameManager.StartingLives;
 
         playerObject = new GameObject("Player");
         health = playerObject.AddComponent<Health>();
-        health.ResetHealth(); // Los 3 corazones
+        health.ResetHealth();
     }
 
     [TearDown]
@@ -26,8 +26,10 @@ public class VidaEditTest
     [Test]
     public void TakeDamage_RecibeGolpe_PierdeUnCorazon()
     {
+        // Act: le hacemos 1 punto de daño
         health.TakeDamage(1);
 
+        // Assert: baja a 2 corazones y sigue vivo
         Assert.AreEqual(2, health.CurrentHealth);
         Assert.IsFalse(health.IsDead);
     }
@@ -35,26 +37,31 @@ public class VidaEditTest
     [Test]
     public void Heal_ConVidaBaja_RecuperaUnCorazon()
     {
-        health.TakeDamage(1); // Baja a 2
-        health.Heal(1);       // Sube a 3
+        // Act: le quitamos 1 corazón y luego le curamos 1
+        health.TakeDamage(1);
+        health.Heal(1);
 
+        // Assert: vuelve a tener 3 corazones
         Assert.AreEqual(3, health.CurrentHealth);
     }
 
     [Test]
     public void Heal_ConVidaAlMaximo_NoSuperaElMaximo()
     {
-        // Ya tiene 3 corazones (el máximo)
+        // Act: intentamos curar cuando ya tiene el máximo (3)
         health.Heal(1);
 
+        // Assert: se mantiene en 3 corazones
         Assert.AreEqual(3, health.CurrentHealth);
     }
 
     [Test]
     public void Kill_MuerteInstantanea_JugadorMuere()
     {
+        // Act: matamos al jugador de golpe
         health.Kill();
 
+        // Assert: vida a 0 y estado muerto en true
         Assert.AreEqual(0, health.CurrentHealth);
         Assert.IsTrue(health.IsDead);
     }
@@ -62,6 +69,7 @@ public class VidaEditTest
     [Test]
     public void VidasTotales_PierdeTresVidas_LlegaACero()
     {
+        // Act: matamos al jugador 3 veces seguidas
         for (int i = 0; i < 3; i++)
         {
             health.Kill();
@@ -69,6 +77,7 @@ public class VidaEditTest
             health.ResetHealth();
         }
 
+        // Assert: las vidas totales llegan a 0
         Assert.AreEqual(0, GameManager.Lives);
     }
 }

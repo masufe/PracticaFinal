@@ -41,6 +41,12 @@ public class PlayerController : MonoBehaviour
     public bool IsFrozen => isFrozen;
     public Vector3 SpawnPosition { get; private set; }
 
+    // Actualiza el punto donde reaparecerá el jugador al morir para poder usar el checkpoint
+    public void SetSpawnPosition(Vector3 newPosition)
+    {
+        SpawnPosition = newPosition;
+    }
+
     public void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
